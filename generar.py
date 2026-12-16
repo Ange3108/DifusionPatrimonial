@@ -261,9 +261,9 @@ def generar_audios():
     hojas = hoja_de_codigos(para_hoja)
 
     try:
-        from openpyxl import load_workbook
+        import openpyxl
         pd.DataFrame(filas, columns=COLUMNAS_AUDIO).to_excel(TABLA_AUDIOS, index=False)
-        libro = load_workbook(TABLA_AUDIOS)
+        libro = openpyxl.load_workbook(TABLA_AUDIOS)
         hoja = libro.active
         for letra, ancho in zip("ABCDEFG", (10, 46, 34, 50, 34, 50, 46)):
             hoja.column_dimensions[letra].width = ancho
